@@ -26,6 +26,7 @@ O site roda em um container **Docker** no meu servidor caseiro (Proxmox), 24/7, 
 - **Front-end:** HTML, CSS e JavaScript puro (efeitos 3D sem biblioteca)
 - **Infraestrutura:** Docker, Proxmox VE, Ubuntu Server
 - **Versionamento:** Git e GitHub
+- **Desenvolvimento assistido por IA**, com revisão, testes e validação manual de todo o código
 
 ---
 
