@@ -1,12 +1,107 @@
 @page "/contato"
+@rendermode InteractiveServer
 
 <PageTitle>Contato — Raphael Lins</PageTitle>
 
-<h1>Contato</h1>
+<section class="hero hero-short">
+    <div class="wrap">
+        <p class="eyebrow">Contato</p>
+        <h1>Vamos <span class="accent serif">conversar?</span></h1>
+        <p class="lead">Quer um orçamento ou tirar uma dúvida? Me chama no WhatsApp — respondo em horário comercial. Atendo em Brasília/DF, presencial e remotamente.</p>
+    </div>
+</section>
 
-<p>Quer um orçamento ou tirar uma dúvida? Me chama no WhatsApp — respondo em horário comercial.</p>
+<section class="section section-graphite">
+    <div class="wrap">
+        <div class="grid-2">
+            <div>
+                <div class="grid-2">
+                    <article class="channel-card">
+                        <p class="eyebrow">WhatsApp</p>
+                        <p class="channel-value"><a href="https://wa.me/5561999823707" target="_blank" rel="noopener">Chamar no WhatsApp</a></p>
+                        <p>Respondo em horário comercial.</p>
+                    </article>
+                    <article class="channel-card">
+                        <p class="eyebrow">E-mail</p>
+                        <p class="channel-value"><a href="mailto:rapharell06@gmail.com">rapharell06@gmail.com</a></p>
+                        <p>Para orçamentos e propostas.</p>
+                    </article>
+                    <article class="channel-card">
+                        <p class="eyebrow">GitHub</p>
+                        <p class="channel-value"><a href="https://github.com/RaphaelLins6" target="_blank" rel="noopener">github.com/RaphaelLins6</a></p>
+                        <p>Meus projetos e código.</p>
+                    </article>
+                    <article class="channel-card">
+                        <p class="eyebrow">Atendimento</p>
+                        <p class="channel-value">Brasília/DF</p>
+                        <p>Presencial e remoto, em horário comercial.</p>
+                    </article>
+                </div>
+            </div>
 
-<p><a href="https://wa.me/5561999823707">Chamar no WhatsApp</a></p>
-<p>E-mail: <a href="mailto:rapharell06@gmail.com">rapharell06@gmail.com</a></p>
-<p>GitHub: <a href="https://github.com/RaphaelLins6">github.com/RaphaelLins6</a></p>
-<p>Brasília/DF — atendimento presencial e remoto.</p>
+            <form class="contact-form" @onsubmit="NaoEnviar">
+                <h2>Monte sua <span class="accent serif">mensagem</span></h2>
+                <p>Preencha e toque no botão: o WhatsApp abre com a mensagem pronta, é só enviar por lá.</p>
+
+                <label for="nome">Seu nome</label>
+                <input id="nome" type="text" placeholder="Como posso te chamar?" @bind="nome" @bind:event="oninput" />
+
+                <label for="servico">Tipo de serviço</label>
+                <select id="servico" @bind="servico">
+                    <option>Servidor para empresas</option>
+                    <option>Manutenção de computadores</option>
+                    <option>Criação de sites</option>
+                    <option>Programação</option>
+                    <option>Outro assunto</option>
+                </select>
+
+                <label for="mensagem">Mensagem</label>
+                <textarea id="mensagem" rows="4" placeholder="Me conta o que você precisa..." @bind="mensagem" @bind:event="oninput"></textarea>
+
+                <div class="consent">
+                    <input id="consentimento" type="checkbox" @bind="consentimento" />
+                    <label for="consentimento">Autorizo o uso dos dados informados apenas para retorno deste contato.</label>
+                </div>
+
+                @if (consentimento)
+                {
+                    <a class="btn btn-primary" href="@LinkWhatsApp" target="_blank" rel="noopener">Enviar pelo WhatsApp</a>
+                }
+                else
+                {
+                    <span class="btn btn-disabled" aria-disabled="true">Enviar pelo WhatsApp</span>
+                }
+                <p class="form-note">Nada é enviado por este site: a mensagem só sai quando você confirmar no WhatsApp.</p>
+            </form>
+        </div>
+    </div>
+</section>
+
+@code {
+    private string nome = "";
+    private string servico = "Servidor para empresas";
+    private string mensagem = "";
+    private bool consentimento;
+
+    private string LinkWhatsApp
+    {
+        get
+        {
+            var texto = string.IsNullOrWhiteSpace(nome)
+                ? $"Olá, Raphael! Quero um orçamento de {servico.ToLowerInvariant()}."
+                : $"Olá, Raphael! Sou {nome.Trim()} e quero um orçamento de {servico.ToLowerInvariant()}.";
+
+            if (!string.IsNullOrWhiteSpace(mensagem))
+            {
+                texto += $" {mensagem.Trim()}";
+            }
+
+            return $"https://wa.me/5561999823707?text={Uri.EscapeDataString(texto)}";
+        }
+    }
+
+    private void NaoEnviar()
+    {
+        // O envio acontece no WhatsApp, pelo botão acima.
+    }
+}

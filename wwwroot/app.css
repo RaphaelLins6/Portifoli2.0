@@ -1,27 +1,554 @@
+/* Raphael Lins — Serviços de TI
+   Design system escuro: azul-marinho + grafite, destaque laranja, apoio azul tech. */
+
+:root {
+    --navy: #0B1E3A;
+    --graphite: #111827;
+    --surface: #1F2937;
+    --accent: #F97316;
+    --accent-hover: #EA580C;
+    --on-accent: #111827;
+    --tech: #38BDF8;
+    --title: #F8FAFC;
+    --text: #CBD5E1;
+    --border: #334155;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
 html, body {
-    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    font-family: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+    background-color: var(--graphite);
+    color: var(--text);
 }
 
-a, .btn-link {
-    color: #006bb7;
+body {
+    margin: 0;
+    line-height: 1.65;
+    font-size: 1.05rem;
 }
 
-.btn-primary {
-    color: #fff;
-    background-color: #1b6ec2;
-    border-color: #1861ac;
+h1, h2, h3 {
+    color: var(--title);
+    line-height: 1.12;
+    font-weight: 800;
+    letter-spacing: -0.02em;
 }
 
-.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
-  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+h1 {
+    font-size: clamp(2.4rem, 6vw, 4.2rem);
+    margin: 0 0 1.25rem;
 }
 
-.content {
-    padding-top: 1.1rem;
+h2 {
+    font-size: clamp(1.9rem, 4vw, 2.8rem);
+    margin: 0 0 1rem;
+}
+
+h3 {
+    font-size: 1.3rem;
+    margin: 0 0 0.6rem;
+}
+
+p {
+    margin: 0 0 1rem;
+}
+
+a {
+    color: var(--tech);
+    text-decoration: none;
+}
+
+a:hover {
+    color: var(--accent);
+    text-decoration: underline;
+}
+
+:focus-visible {
+    outline: 3px solid var(--tech);
+    outline-offset: 3px;
+    border-radius: 4px;
 }
 
 h1:focus {
     outline: none;
+}
+
+.accent {
+    color: var(--accent);
+}
+
+.wrap {
+    max-width: 1200px;
+    margin-inline: auto;
+    padding-inline: 1.5rem;
+}
+
+.eyebrow {
+    color: var(--tech);
+    font-weight: 700;
+    font-size: 1.05rem;
+    margin: 0 0 0.75rem;
+}
+
+.lead {
+    font-size: 1.2rem;
+    max-width: 44rem;
+}
+
+/* ---------- Cabeçalho ---------- */
+
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background-color: var(--navy);
+    border-bottom: 1px solid var(--border);
+}
+
+.header-inner {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    min-height: 4.5rem;
+    position: relative;
+}
+
+.brand {
+    color: var(--title);
+    font-size: 1.35rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+}
+
+.brand:hover {
+    color: var(--title);
+    text-decoration: none;
+}
+
+.main-nav {
+    display: flex;
+    align-items: center;
+    gap: 1.75rem;
+    margin-left: auto;
+}
+
+.main-nav .nav-link {
+    color: var(--text);
+    font-weight: 600;
+    padding: 0.35rem 0;
+    border-bottom: 3px solid transparent;
+}
+
+.main-nav .nav-link:hover {
+    color: var(--title);
+    text-decoration: none;
+}
+
+.main-nav .nav-link.active {
+    color: var(--title);
+    border-bottom-color: var(--accent);
+}
+
+.nav-toggle {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.nav-toggle-label {
+    display: none;
+    margin-left: auto;
+    cursor: pointer;
+    padding: 0.6rem;
+}
+
+.nav-toggle-label span {
+    display: block;
+    width: 26px;
+    height: 3px;
+    background-color: var(--title);
+    margin: 5px 0;
+    border-radius: 2px;
+}
+
+.nav-toggle:focus-visible + .nav-toggle-label {
+    outline: 3px solid var(--tech);
+    outline-offset: 3px;
+    border-radius: 4px;
+}
+
+/* ---------- Botões ---------- */
+
+.btn {
+    display: inline-block;
+    padding: 0.8rem 1.9rem;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 1rem;
+    line-height: 1.2;
+    border: 2px solid transparent;
+    cursor: pointer;
+    text-align: center;
+}
+
+.btn:hover {
+    text-decoration: none;
+}
+
+.btn-primary {
+    background-color: var(--accent);
+    color: var(--on-accent);
+}
+
+.btn-primary:hover {
+    background-color: var(--accent-hover);
+    color: var(--on-accent);
+}
+
+.btn-outline {
+    background-color: transparent;
+    border-color: var(--title);
+    color: var(--title);
+}
+
+.btn-outline:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+.btn-nav {
+    padding: 0.55rem 1.4rem;
+}
+
+.btn-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: 2rem;
+}
+
+/* ---------- Seções ---------- */
+
+.hero {
+    background:
+        radial-gradient(38rem 22rem at 88% -10%, rgba(56, 189, 248, 0.22), transparent 65%),
+        radial-gradient(30rem 20rem at -10% 110%, rgba(249, 115, 22, 0.18), transparent 65%),
+        var(--navy);
+    padding: 5.5rem 0 5rem;
+}
+
+.hero-short {
+    padding: 4rem 0 3.5rem;
+}
+
+.section {
+    padding: 4.5rem 0;
+}
+
+.section-navy {
+    background-color: var(--navy);
+}
+
+.section-graphite {
+    background-color: var(--graphite);
+}
+
+.section-head {
+    max-width: 46rem;
+    margin-bottom: 2.75rem;
+}
+
+/* ---------- Grades e blocos ---------- */
+
+.grid-4 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 2.25rem;
+}
+
+.grid-3 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 2.25rem;
+}
+
+.grid-2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2.25rem;
+}
+
+.service-card,
+.benefit,
+.project-card,
+.skill-block,
+.channel-card {
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 1rem;
+    padding: 1.9rem;
+}
+
+.section-navy .service-card,
+.section-navy .benefit,
+.section-navy .project-card,
+.section-navy .skill-block,
+.section-navy .channel-card {
+    background-color: rgba(17, 24, 39, 0.55);
+}
+
+.service-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 3.4rem;
+    height: 3.4rem;
+    border-radius: 0.9rem;
+    background-color: rgba(56, 189, 248, 0.14);
+    color: var(--tech);
+    margin-bottom: 1.2rem;
+}
+
+.service-icon svg {
+    width: 1.7rem;
+    height: 1.7rem;
+}
+
+.card-link {
+    font-weight: 700;
+}
+
+.step-number {
+    display: block;
+    font-size: 3rem;
+    font-weight: 800;
+    line-height: 1;
+    color: var(--accent);
+    margin-bottom: 0.9rem;
+}
+
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    list-style: none;
+    padding: 0;
+    margin: 1.25rem 0 0;
+}
+
+.tags li {
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 0.2rem 0.85rem;
+    font-size: 0.9rem;
+    color: var(--tech);
+    font-weight: 600;
+}
+
+/* Blocos detalhados de serviço */
+.detail-block {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: 3rem;
+    align-items: center;
+    padding: 3rem 0;
+    scroll-margin-top: 5.5rem;
+}
+
+.detail-block + .detail-block {
+    border-top: 1px solid var(--border);
+}
+
+.detail-visual {
+    min-height: 15rem;
+    border-radius: 1rem;
+    border: 1px solid var(--border);
+    background:
+        radial-gradient(20rem 12rem at 85% 0%, rgba(56, 189, 248, 0.28), transparent 65%),
+        radial-gradient(16rem 12rem at 0% 110%, rgba(249, 115, 22, 0.28), transparent 65%),
+        var(--navy);
+    display: flex;
+    align-items: flex-end;
+    padding: 1.75rem;
+}
+
+.detail-visual span {
+    font-size: 1.6rem;
+    font-weight: 800;
+    color: var(--title);
+    line-height: 1.15;
+}
+
+.detail-block:nth-child(even) .detail-visual {
+    order: 2;
+}
+
+.check-list {
+    list-style: none;
+    padding: 0;
+    margin: 1.25rem 0 1.75rem;
+}
+
+.check-list li {
+    padding-left: 1.9rem;
+    position: relative;
+    margin-bottom: 0.55rem;
+}
+
+.check-list li::before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-weight: 800;
+}
+
+/* ---------- CTA final ---------- */
+
+.cta-band {
+    background:
+        radial-gradient(30rem 16rem at 50% -40%, rgba(249, 115, 22, 0.25), transparent 65%),
+        var(--navy);
+    padding: 4.5rem 0;
+    text-align: center;
+}
+
+.cta-band p {
+    max-width: 38rem;
+    margin-inline: auto;
+}
+
+.cta-band .btn-row {
+    justify-content: center;
+}
+
+/* ---------- Formulário de contato ---------- */
+
+.contact-form {
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 1rem;
+    padding: 2rem;
+}
+
+.contact-form label {
+    display: block;
+    font-weight: 700;
+    color: var(--title);
+    margin-bottom: 0.45rem;
+}
+
+.contact-form input,
+.contact-form select,
+.contact-form textarea {
+    width: 100%;
+    box-sizing: border-box;
+    background-color: var(--graphite);
+    border: 1px solid var(--border);
+    border-radius: 0.6rem;
+    color: var(--title);
+    padding: 0.8rem 1rem;
+    font: inherit;
+    margin-bottom: 1.4rem;
+}
+
+.contact-form input:focus,
+.contact-form select:focus,
+.contact-form textarea:focus {
+    outline: 3px solid var(--tech);
+    outline-offset: 1px;
+    border-color: var(--tech);
+}
+
+.form-note {
+    font-size: 0.95rem;
+    margin: 1rem 0 0;
+}
+
+.channel-card p {
+    margin-bottom: 0.4rem;
+}
+
+.channel-card .channel-value {
+    font-size: 1.15rem;
+    font-weight: 700;
+    word-break: break-word;
+}
+
+/* ---------- Rodapé ---------- */
+
+.site-footer {
+    background-color: var(--navy);
+    border-top: 1px solid var(--border);
+    padding: 3.5rem 0 3rem;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1fr;
+    gap: 2.5rem;
+}
+
+.footer-brand {
+    color: var(--title);
+    font-size: 1.4rem;
+    font-weight: 800;
+    margin-bottom: 0.75rem;
+}
+
+.footer-title {
+    font-size: 1.05rem;
+    color: var(--tech);
+    margin-bottom: 0.75rem;
+}
+
+.footer-links {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.footer-links li {
+    margin-bottom: 0.45rem;
+}
+
+/* ---------- Erro do Blazor ---------- */
+
+#blazor-error-ui {
+    color-scheme: dark;
+    background: var(--surface);
+    color: var(--title);
+    border-top: 3px solid var(--accent);
+    bottom: 0;
+    box-shadow: 0 -1px 2px rgba(0, 0, 0, 0.4);
+    box-sizing: border-box;
+    display: none;
+    left: 0;
+    padding: 0.7rem 1.25rem 0.7rem 1.25rem;
+    position: fixed;
+    width: 100%;
+    z-index: 1000;
+}
+
+#blazor-error-ui .dismiss {
+    cursor: pointer;
+    position: absolute;
+    right: 0.75rem;
+    top: 0.5rem;
+}
+
+.blazor-error-boundary {
+    background: #7f1d1d;
+    padding: 1rem 1rem 1rem 3.7rem;
+    color: white;
+}
+
+.blazor-error-boundary::after {
+    content: "Ocorreu um erro.";
 }
 
 .valid.modified:not([type=checkbox]) {
@@ -33,28 +560,569 @@ h1:focus {
 }
 
 .validation-message {
-    color: #e50000;
+    color: #fca5a5;
 }
 
-.blazor-error-boundary {
-    background: url(data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNTYiIGhlaWdodD0iNDkiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgeG1sbnM6eGxpbms9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkveGxpbmsiIG92ZXJmbG93PSJoaWRkZW4iPjxkZWZzPjxjbGlwUGF0aCBpZD0iY2xpcDAiPjxyZWN0IHg9IjIzNSIgeT0iNTEiIHdpZHRoPSI1NiIgaGVpZ2h0PSI0OSIvPjwvY2xpcFBhdGg+PC9kZWZzPjxnIGNsaXAtcGF0aD0idXJsKCNjbGlwMCkiIHRyYW5zZm9ybT0idHJhbnNsYXRlKC0yMzUgLTUxKSI+PHBhdGggZD0iTTI2My41MDYgNTFDMjY0LjcxNyA1MSAyNjUuODEzIDUxLjQ4MzcgMjY2LjYwNiA1Mi4yNjU4TDI2Ny4wNTIgNTIuNzk4NyAyNjcuNTM5IDUzLjYyODMgMjkwLjE4NSA5Mi4xODMxIDI5MC41NDUgOTIuNzk1IDI5MC42NTYgOTIuOTk2QzI5MC44NzcgOTMuNTEzIDI5MSA5NC4wODE1IDI5MSA5NC42NzgyIDI5MSA5Ny4wNjUxIDI4OS4wMzggOTkgMjg2LjYxNyA5OUwyNDAuMzgzIDk5QzIzNy45NjMgOTkgMjM2IDk3LjA2NTEgMjM2IDk0LjY3ODIgMjM2IDk0LjM3OTkgMjM2LjAzMSA5NC4wODg2IDIzNi4wODkgOTMuODA3MkwyMzYuMzM4IDkzLjAxNjIgMjM2Ljg1OCA5Mi4xMzE0IDI1OS40NzMgNTMuNjI5NCAyNTkuOTYxIDUyLjc5ODUgMjYwLjQwNyA1Mi4yNjU4QzI2MS4yIDUxLjQ4MzcgMjYyLjI5NiA1MSAyNjMuNTA2IDUxWk0yNjMuNTg2IDY2LjAxODNDMjYwLjczNyA2Ni4wMTgzIDI1OS4zMTMgNjcuMTI0NSAyNTkuMzEzIDY5LjMzNyAyNTkuMzEzIDY5LjYxMDIgMjU5LjMzMiA2OS44NjA4IDI1OS4zNzEgNzAuMDg4N0wyNjEuNzk1IDg0LjAxNjEgMjY1LjM4IDg0LjAxNjEgMjY3LjgyMSA2OS43NDc1QzI2Ny44NiA2OS43MzA5IDI2Ny44NzkgNjkuNTg3NyAyNjcuODc5IDY5LjMxNzkgMjY3Ljg3OSA2Ny4xMTgyIDI2Ni40NDggNjYuMDE4MyAyNjMuNTg2IDY2LjAxODNaTTI2My41NzYgODYuMDU0N0MyNjEuMDQ5IDg2LjA1NDcgMjU5Ljc4NiA4Ny4zMDA1IDI1OS43ODYgODkuNzkyMSAyNTkuNzg2IDkyLjI4MzcgMjYxLjA0OSA5My41Mjk1IDI2My41NzYgOTMuNTI5NSAyNjYuMTE2IDkzLjUyOTUgMjY3LjM4NyA5Mi4yODM3IDI2Ny4zODcgODkuNzkyMSAyNjcuMzg3IDg3LjMwMDUgMjY2LjExNiA4Ni4wNTQ3IDI2My41NzYgODYuMDU0N1oiIGZpbGw9IiNGRkU1MDAiIGZpbGwtcnVsZT0iZXZlbm9kZCIvPjwvZz48L3N2Zz4=) no-repeat 1rem/1.8rem, #b32121;
-    padding: 1rem 1rem 1rem 3.7rem;
-    color: white;
-}
+/* ---------- Responsivo ---------- */
 
-    .blazor-error-boundary::after {
-        content: "An error has occurred."
+@media (max-width: 860px) {
+    .nav-toggle-label {
+        display: block;
     }
 
-.darker-border-checkbox.form-check-input {
-    border-color: #929292;
+    .main-nav {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        background-color: var(--navy);
+        border-bottom: 1px solid var(--border);
+        padding: 0.75rem 1.5rem 1.5rem;
+    }
+
+    .nav-toggle:checked ~ .main-nav {
+        display: flex;
+    }
+
+    .main-nav .nav-link {
+        padding: 0.8rem 0;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .main-nav .nav-link.active {
+        border-bottom: 1px solid var(--border);
+        color: var(--accent);
+    }
+
+    .btn-nav {
+        margin-top: 1rem;
+    }
+
+    .detail-block {
+        grid-template-columns: 1fr;
+        gap: 1.75rem;
+    }
+
+    .detail-block:nth-child(even) .detail-visual {
+        order: 0;
+    }
+
+    .detail-visual {
+        min-height: 9rem;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero {
+        padding: 3.5rem 0 3.25rem;
+    }
+
+    .section {
+        padding: 3.25rem 0;
+    }
 }
 
-.form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
-    color: var(--bs-secondary-color);
-    text-align: end;
+/* ---------- Refinos do segundo modelo de referência ---------- */
+
+.eyebrow {
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    font-size: 0.85rem;
 }
 
-.form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
-    text-align: start;
+.serif {
+    font-family: Georgia, "Times New Roman", Times, serif;
+    font-style: italic;
+    font-weight: 500;
+    letter-spacing: 0;
+}
+
+.hero-badge {
+    display: inline-block;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 0.35rem 1rem;
+    color: var(--text);
+    font-size: 0.92rem;
+    font-weight: 600;
+    margin-bottom: 1.5rem;
+    background-color: rgba(17, 24, 39, 0.45);
+}
+
+.hero-badge .dot {
+    color: var(--accent);
+}
+
+.stack-strip {
+    background-color: var(--graphite);
+    border-bottom: 1px solid var(--border);
+    padding: 1.6rem 0;
+}
+
+.stack-strip .stack-label {
+    color: var(--tech);
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    font-size: 0.8rem;
+    font-weight: 700;
+    margin-bottom: 0.7rem;
+}
+
+.stack-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem 2.2rem;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--title);
+}
+
+.stack-list li::after {
+    content: "·";
+    color: var(--accent);
+    margin-left: 2.2rem;
+}
+
+.stack-list li:last-child::after {
+    content: "";
+}
+
+/* Serviços como linhas numeradas */
+.service-rows {
+    border-top: 1px solid var(--border);
+}
+
+.service-row {
+    display: grid;
+    grid-template-columns: 4.5rem 1fr auto;
+    gap: 1.5rem;
+    align-items: start;
+    padding: 2rem 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.service-row .row-number {
+    font-size: 1.6rem;
+    font-weight: 800;
+    color: var(--accent);
+    line-height: 1.2;
+}
+
+.service-row h3 {
+    font-size: 1.55rem;
+}
+
+.scope-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    list-style: none;
+    padding: 0;
+    margin: 1rem 0 0;
+}
+
+.scope-list li {
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 0.15rem 0.8rem;
+    font-size: 0.88rem;
+    color: var(--text);
+}
+
+.row-arrow {
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: var(--tech);
+    line-height: 1.2;
+}
+
+.row-arrow:hover {
+    color: var(--accent);
+    text-decoration: none;
+}
+
+/* Projetos: grade assimétrica + filtros */
+.projects-asym {
+    display: grid;
+    grid-template-columns: 1.45fr 1fr;
+    gap: 2.25rem;
+    align-items: stretch;
+}
+
+.projects-asym .project-card:first-child {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 2.6rem;
+    background:
+        radial-gradient(24rem 14rem at 90% 0%, rgba(56, 189, 248, 0.20), transparent 65%),
+        radial-gradient(18rem 12rem at 0% 110%, rgba(249, 115, 22, 0.20), transparent 65%),
+        var(--surface);
+}
+
+.filter-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-bottom: 2.5rem;
+}
+
+.filter-pill {
+    border: 2px solid var(--border);
+    background: transparent;
+    color: var(--text);
+    border-radius: 999px;
+    padding: 0.5rem 1.4rem;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.filter-pill:hover {
+    border-color: var(--accent);
+    color: var(--title);
+}
+
+.filter-pill.active {
+    background-color: var(--accent);
+    border-color: var(--accent);
+    color: var(--on-accent);
+}
+
+/* Contato: consentimento */
+.consent {
+    display: flex;
+    gap: 0.7rem;
+    align-items: flex-start;
+    margin-bottom: 1.4rem;
+}
+
+.consent input[type="checkbox"] {
+    width: 1.25rem;
+    height: 1.25rem;
+    margin: 0.2rem 0 0;
+    flex: none;
+    accent-color: var(--accent);
+}
+
+.consent label {
+    font-weight: 400;
+    color: var(--text);
+    margin: 0;
+}
+
+.btn-disabled {
+    background-color: var(--border);
+    color: var(--text);
+    cursor: not-allowed;
+}
+
+/* Rodapé: voltar ao topo */
+.footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+    border-top: 1px solid var(--border);
+    margin-top: 2.5rem;
+    padding-top: 1.5rem;
+    font-size: 0.95rem;
+}
+
+.to-top {
+    background: none;
+    border: none;
+    color: var(--tech);
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+    padding: 0.3rem 0;
+}
+
+.to-top:hover {
+    color: var(--accent);
+}
+
+@media (max-width: 860px) {
+    .service-row {
+        grid-template-columns: 3rem 1fr auto;
+        gap: 1rem;
+    }
+
+    .projects-asym {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ---------- Interações / profundidade 3D leve ---------- */
+
+.scroll-progress {
+    position: fixed;
+    inset: 0 auto auto 0;
+    width: 100%;
+    height: 3px;
+    z-index: 200;
+    background: linear-gradient(90deg, var(--tech), var(--accent));
+    transform: scaleX(0);
+    transform-origin: left;
+    pointer-events: none;
+}
+
+.hero {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+.hero .wrap {
+    position: relative;
+    z-index: 2;
+}
+
+.hero-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    opacity: 0.95;
+    pointer-events: none;
+}
+
+/* Cubo 3D decorativo do hero (CSS puro, sem modelo/WebGL) */
+.hero-scene {
+    position: absolute;
+    z-index: 1;
+    right: clamp(1rem, 7vw, 8rem);
+    top: 50%;
+    width: 190px;
+    height: 190px;
+    margin-top: -95px;
+    perspective: 900px;
+    pointer-events: none;
+    transform: translate3d(calc(var(--px, 0) * -18px), calc(var(--py, 0) * -14px), 0);
+    transition: transform 0.35s ease-out;
+}
+
+.hero-cube {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    will-change: transform;
+    animation: cube-spin 18s linear infinite;
+}
+
+.hero-cube .face {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(56, 189, 248, 0.55);
+    background: linear-gradient(145deg, rgba(56, 189, 248, 0.13), rgba(249, 115, 22, 0.10));
+    color: var(--title);
+    font-weight: 800;
+    font-size: 1.25rem;
+    letter-spacing: 0.04em;
+    backface-visibility: visible;
+}
+
+.hero-cube .face-front  { transform: translateZ(95px); }
+.hero-cube .face-back   { transform: rotateY(180deg) translateZ(95px); }
+.hero-cube .face-right  { transform: rotateY(90deg) translateZ(95px); border-color: rgba(249, 115, 22, 0.6); }
+.hero-cube .face-left   { transform: rotateY(-90deg) translateZ(95px); }
+.hero-cube .face-top    { transform: rotateX(90deg) translateZ(95px); border-color: rgba(249, 115, 22, 0.6); }
+.hero-cube .face-bottom { transform: rotateX(-90deg) translateZ(95px); }
+
+.hero-ring {
+    position: absolute;
+    inset: -34px;
+    border: 1px dashed rgba(56, 189, 248, 0.35);
+    border-radius: 50%;
+    animation: ring-spin 34s linear infinite reverse;
+}
+
+@keyframes cube-spin {
+    from { transform: rotateX(-18deg) rotateY(0deg); }
+    to   { transform: rotateX(-18deg) rotateY(360deg); }
+}
+
+@keyframes ring-spin {
+    from { transform: rotateX(68deg) rotateZ(0deg); }
+    to   { transform: rotateX(68deg) rotateZ(360deg); }
+}
+
+/* Reveal on scroll: a classe só entra via JS, sem JS nada fica escondido */
+.reveal {
+    opacity: 0;
+    transform: translateY(26px);
+    transition: opacity 0.65s ease, transform 0.65s ease;
+}
+
+.reveal.is-visible {
+    opacity: 1;
+    transform: none;
+}
+
+/* Tilt 3D + brilho nos cartões */
+.tilt {
+    position: relative;
+    transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    transform-style: preserve-3d;
+}
+
+.tilt::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: radial-gradient(20rem circle at var(--mx, 50%) var(--my, 50%),
+        rgba(56, 189, 248, 0.24), transparent 60%);
+    opacity: 0;
+    transition: opacity 0.25s ease;
+    pointer-events: none;
+}
+
+.tilt:hover {
+    z-index: 2;
+    will-change: transform;
+    border-color: rgba(56, 189, 248, 0.8);
+    box-shadow: 0 28px 56px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(56, 189, 248, 0.3);
+}
+
+/* Elementos sem fundo de cartão: sem sombra retangular flutuando,
+   o efeito fica no ângulo + brilho (+ fundo de hover da linha). */
+.service-row.tilt:hover,
+.grid-4 > div.tilt:hover {
+    box-shadow: none;
+}
+
+.grid-4 > div.tilt {
+    border-radius: 1rem;
+}
+
+.tilt:hover::after {
+    opacity: 1;
+}
+
+.magnetic {
+    transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.service-row {
+    transition: background-color 0.25s ease, padding-left 0.25s ease;
+}
+
+.service-row:hover {
+    background-color: rgba(56, 189, 248, 0.05);
+}
+
+.row-arrow {
+    transition: transform 0.25s ease, color 0.25s ease;
+}
+
+.service-row:hover .row-arrow {
+    transform: translateX(6px);
+    color: var(--accent);
+}
+
+@media (max-width: 1080px) {
+    .hero-scene {
+        width: 130px;
+        height: 130px;
+        margin-top: -65px;
+        opacity: 0.55;
+    }
+
+    .hero-cube .face-front  { transform: translateZ(65px); }
+    .hero-cube .face-back   { transform: rotateY(180deg) translateZ(65px); }
+    .hero-cube .face-right  { transform: rotateY(90deg) translateZ(65px); }
+    .hero-cube .face-left   { transform: rotateY(-90deg) translateZ(65px); }
+    .hero-cube .face-top    { transform: rotateX(90deg) translateZ(65px); }
+    .hero-cube .face-bottom { transform: rotateX(-90deg) translateZ(65px); }
+}
+
+@media (max-width: 720px) {
+    .hero-scene {
+        display: none;
+    }
+
+    .hero-canvas {
+        opacity: 0.45;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    /* Windows com "efeitos de animação" desligados ativa esta media query.
+       Em vez de congelar o cubo (parecia defeito), ele gira bem devagar. */
+    .hero-cube {
+        animation-duration: 60s;
+    }
+
+    .hero-ring {
+        animation-duration: 90s;
+    }
+
+    .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+
+    .tilt,
+    .magnetic,
+    .service-row,
+    .row-arrow,
+    .hero-scene {
+        transition: none;
+    }
+}
+
+/* Correção 3 — clique na linha de serviço inteira.
+   Antes só a setinha era link e o tilt movia o alvo sob o cursor.
+   Agora o link da seta cobre a linha toda (stretched link): clicar em
+   qualquer ponto da linha abre o serviço, com ou sem JavaScript. */
+.service-row {
+    position: relative;
+    cursor: pointer;
+}
+
+.service-row .row-arrow::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+}
+
+.service-row .row-arrow:focus-visible {
+    outline: 2px solid var(--tech);
+    outline-offset: 4px;
+    border-radius: 0.25rem;
+}
+
+/* Links e botões dentro de cartões com tilt ficam acima do brilho
+   (o brilho já tem pointer-events: none; isto é garantia extra). */
+.tilt a,
+.tilt button {
+    position: relative;
+    z-index: 2;
+}
+
+.service-row.tilt .row-arrow {
+    position: static;
 }

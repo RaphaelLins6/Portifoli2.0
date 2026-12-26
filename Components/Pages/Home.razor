@@ -1,15 +1,207 @@
-﻿@page "/"
+@page "/"
 
 <PageTitle>Raphael Lins — Serviços de TI</PageTitle>
 
-<h1>Raphael Lins</h1>
-<p>Serviços de TI para você e sua empresa: servidor próprio, manutenção de computadores e desenvolvimento de sites e sistemas.</p>
+<section class="hero">
+    <div class="hero-scene" aria-hidden="true">
+        <div class="hero-ring"></div>
+        <div class="hero-cube">
+            <div class="face face-front">.NET</div>
+            <div class="face face-back">Blazor</div>
+            <div class="face face-right">Docker</div>
+            <div class="face face-left">Proxmox</div>
+            <div class="face face-top">Backup</div>
+            <div class="face face-bottom">VPN</div>
+        </div>
+    </div>
+    <div class="wrap">
+        <p class="hero-badge"><span class="dot">●</span> Brasília/DF · atendimento presencial e remoto</p>
+        <h1>Serviços de TI para você e <span class="accent serif">sua empresa</span></h1>
+        <p class="lead">Servidor próprio, manutenção de computadores e desenvolvimento de sites e sistemas — infraestrutura que funciona no dia a dia, sem complicação.</p>
+        <div class="btn-row">
+            <a class="btn btn-primary" href="https://wa.me/5561999823707?text=Ol%C3%A1%2C%20Raphael!%20Quero%20um%20or%C3%A7amento." target="_blank" rel="noopener">Solicitar orçamento</a>
+            <a class="btn btn-outline" href="servicos">Ver serviços</a>
+        </div>
+    </div>
+</section>
 
-<h2>Serviços</h2>
-<ul>
-    <li><strong>Servidor para empresas</strong> — arquivos, senhas, acesso remoto seguro e monitoramento, na sua empresa, sem mensalidade de nuvem.</li>
-    <li><strong>Manutenção de computadores</strong> — formatação, diagnóstico, troca de peças e upgrade.</li>
-    <li><strong>Sites e sistemas</strong> — criação de sites e programação sob medida em C#/.NET.</li>
-</ul>
+<div class="stack-strip">
+    <div class="wrap">
+        <p class="stack-label">Stack que eu uso</p>
+        <ul class="stack-list">
+            <li>C#/.NET</li>
+            <li>Blazor</li>
+            <li>ASP.NET Core</li>
+            <li>.NET MAUI</li>
+            <li>SQLite</li>
+            <li>Proxmox</li>
+            <li>Docker</li>
+            <li>Tailscale</li>
+        </ul>
+    </div>
+</div>
 
-<p><a href="https://wa.me/5561999823707">Chamar no WhatsApp</a></p>
+<section class="section section-graphite">
+    <div class="wrap">
+        <div class="section-head">
+            <p class="eyebrow">01 — O que eu faço</p>
+            <h2>Serviços para <span class="accent serif">resolver</span> de verdade</h2>
+        </div>
+        <div class="service-rows">
+            <article class="service-row">
+                <span class="row-number">01</span>
+                <div>
+                    <h3>Servidor para empresas</h3>
+                    <p>Arquivos, senhas, acesso remoto seguro e monitoramento, na sua empresa, sem mensalidade de nuvem.</p>
+                    <ul class="scope-list">
+                        <li>Arquivos por usuário</li>
+                        <li>Cofre de senhas</li>
+                        <li>Acesso remoto seguro</li>
+                        <li>Backup e monitoramento</li>
+                    </ul>
+                </div>
+                <a class="row-arrow" href="servicos#servidor" aria-label="Saiba mais sobre servidor para empresas">→</a>
+            </article>
+            <article class="service-row">
+                <span class="row-number">02</span>
+                <div>
+                    <h3>Manutenção de computadores</h3>
+                    <p>Formatação, diagnóstico, troca de peças e upgrade, com orçamento claro antes de começar.</p>
+                    <ul class="scope-list">
+                        <li>Formatação com backup</li>
+                        <li>Diagnóstico completo</li>
+                        <li>Memória e SSD</li>
+                        <li>Limpeza e pasta térmica</li>
+                    </ul>
+                </div>
+                <a class="row-arrow" href="servicos#manutencao" aria-label="Saiba mais sobre manutenção de computadores">→</a>
+            </article>
+            <article class="service-row">
+                <span class="row-number">03</span>
+                <div>
+                    <h3>Criação de sites</h3>
+                    <p>O site da sua empresa para apresentar seus serviços e receber contato de clientes.</p>
+                    <ul class="scope-list">
+                        <li>Site da empresa</li>
+                        <li>Páginas e serviços</li>
+                        <li>Contato facilitado</li>
+                    </ul>
+                </div>
+                <a class="row-arrow" href="servicos#sites" aria-label="Saiba mais sobre criação de sites">→</a>
+            </article>
+            <article class="service-row">
+                <span class="row-number">04</span>
+                <div>
+                    <h3>Programação</h3>
+                    <p>Sistemas sob medida e automação de tarefas repetitivas em C#/.NET.</p>
+                    <ul class="scope-list">
+                        <li>Sistema interno</li>
+                        <li>Automação</li>
+                        <li>Aplicativos e APIs</li>
+                    </ul>
+                </div>
+                <a class="row-arrow" href="servicos#programacao" aria-label="Saiba mais sobre programação">→</a>
+            </article>
+        </div>
+    </div>
+</section>
+
+<section class="section section-navy">
+    <div class="wrap">
+        <div class="section-head">
+            <p class="eyebrow">02 — Como trabalho</p>
+            <h2>Do primeiro contato <span class="accent serif">à entrega</span></h2>
+        </div>
+        <div class="grid-4">
+            <div>
+                <span class="step-number">1</span>
+                <h3>Levantamento</h3>
+                <p>Entendo a sua necessidade e o que já existe hoje, presencialmente ou de forma remota.</p>
+            </div>
+            <div>
+                <span class="step-number">2</span>
+                <h3>Orçamento claro</h3>
+                <p>Você sabe o que será feito e quanto custa antes de começar, sem surpresa.</p>
+            </div>
+            <div>
+                <span class="step-number">3</span>
+                <h3>Execução</h3>
+                <p>Instalação, configuração e desenvolvimento com cuidado com os seus arquivos e dados.</p>
+            </div>
+            <div>
+                <span class="step-number">4</span>
+                <h3>Testes e suporte</h3>
+                <p>Conferimos tudo funcionando junto e você conta com suporte depois da entrega.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section section-graphite">
+    <div class="wrap">
+        <div class="section-head">
+            <p class="eyebrow">03 — Por que comigo</p>
+            <h2>Infraestrutura e desenvolvimento <span class="accent serif">numa pessoa só</span></h2>
+        </div>
+        <div class="grid-3">
+            <article class="benefit">
+                <h3>Atendimento direto</h3>
+                <p>Você fala comigo do orçamento à entrega, sem intermediário.</p>
+            </article>
+            <article class="benefit">
+                <h3>Sem mensalidade de nuvem</h3>
+                <p>O servidor fica na sua empresa, com os arquivos da equipe organizados por usuário.</p>
+            </article>
+            <article class="benefit">
+                <h3>Backup e monitoramento</h3>
+                <p>Cópia automática dos dados e alerta quando algo cai, antes de virar problema.</p>
+            </article>
+            <article class="benefit">
+                <h3>Presencial e remoto</h3>
+                <p>Atendo em Brasília/DF e remotamente, conforme o serviço.</p>
+            </article>
+            <article class="benefit">
+                <h3>Experiência de operação</h3>
+                <p>Suporte e infraestrutura desde 2018, com gestão de operação de TI e empresa própria de serviços.</p>
+            </article>
+            <article class="benefit">
+                <h3>Software sob medida</h3>
+                <p>Além da infraestrutura, desenvolvo sites e sistemas em C#/.NET para a sua rotina.</p>
+            </article>
+        </div>
+    </div>
+</section>
+
+<section class="section section-navy">
+    <div class="wrap">
+        <div class="section-head">
+            <p class="eyebrow">04 — Projetos</p>
+            <h2>O que eu já <span class="accent serif">construí</span></h2>
+        </div>
+        <div class="projects-asym">
+            <article class="project-card">
+                <p class="eyebrow">Infraestrutura</p>
+                <h3>Servidor próprio (home lab)</h3>
+                <p>Servidor montado e administrado por mim, rodando 24/7 com arquivos por usuário, cofre de senhas, VPN, bloqueio de anúncios, monitoramento com alertas e backup automático semanal. É a mesma estrutura que instalo para empresas.</p>
+                <a class="card-link" href="projetos">Ver projetos →</a>
+            </article>
+            <article class="project-card">
+                <p class="eyebrow">Desenvolvimento</p>
+                <h3>Arena Virtual</h3>
+                <p>Aplicativo de gerenciamento de campeonatos amadores de basquete, meu projeto de conclusão de curso: .NET MAUI com SQLite, funcionamento offline-first e API própria em ASP.NET Core.</p>
+                <a class="card-link" href="projetos">Ver projetos →</a>
+            </article>
+        </div>
+    </div>
+</section>
+
+<section class="cta-band">
+    <div class="wrap">
+        <h2>Precisa de ajuda com <span class="accent serif">TI?</span></h2>
+        <p>Me chama no WhatsApp, me conta o que você precisa e eu te passo um orçamento claro. Respondo em horário comercial.</p>
+        <div class="btn-row">
+            <a class="btn btn-primary" href="https://wa.me/5561999823707?text=Ol%C3%A1%2C%20Raphael!%20Quero%20um%20or%C3%A7amento." target="_blank" rel="noopener">Chamar no WhatsApp</a>
+            <a class="btn btn-outline" href="contato">Outros canais</a>
+        </div>
+    </div>
+</section>

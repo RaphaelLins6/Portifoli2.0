@@ -1,41 +1,21 @@
-﻿<div class="top-row ps-3 navbar navbar-dark">
-    <div class="container-fluid">
-        <a class="navbar-brand" href="">Raphael Lins</a>
+<header class="site-header">
+    <div class="wrap header-inner">
+        <a class="brand" href="">Raphael Lins<span class="accent">.</span></a>
+
+        <input type="checkbox" id="nav-toggle" class="nav-toggle" title="Menu de navegação" />
+        <label for="nav-toggle" class="nav-toggle-label" aria-label="Abrir ou fechar o menu">
+            <span></span>
+            <span></span>
+            <span></span>
+        </label>
+
+        <nav class="main-nav" aria-label="Navegação principal" onclick="document.getElementById('nav-toggle').checked = false">
+            <NavLink class="nav-link" href="" Match="NavLinkMatch.All">Início</NavLink>
+            <NavLink class="nav-link" href="servicos">Serviços</NavLink>
+            <NavLink class="nav-link" href="projetos">Projetos</NavLink>
+            <NavLink class="nav-link" href="sobre">Sobre</NavLink>
+            <NavLink class="nav-link" href="contato">Contato</NavLink>
+            <a class="btn btn-primary btn-nav" href="https://wa.me/5561999823707" target="_blank" rel="noopener">WhatsApp</a>
+        </nav>
     </div>
-</div>
-
-<input type="checkbox" title="Menu de navegação" class="navbar-toggler" />
-
-<div class="nav-scrollable" onclick="document.querySelector('.navbar-toggler').click()">
-    <nav class="nav flex-column">
-        <div class="nav-item px-3">
-            <NavLink class="nav-link" href="" Match="NavLinkMatch.All">
-                <span class="bi bi-house-door-fill-nav-menu" aria-hidden="true"></span> Início
-            </NavLink>
-        </div>
-
-        <div class="nav-item px-3">
-            <NavLink class="nav-link" href="servicos">
-                <span class="bi bi-plus-square-fill-nav-menu" aria-hidden="true"></span> Serviços
-            </NavLink>
-        </div>
-
-        <div class="nav-item px-3">
-            <NavLink class="nav-link" href="projetos">
-                <span class="bi bi-list-nested-nav-menu" aria-hidden="true"></span> Projetos
-            </NavLink>
-        </div>
-
-        <div class="nav-item px-3">
-            <NavLink class="nav-link" href="sobre">
-                <span class="bi bi-house-door-fill-nav-menu" aria-hidden="true"></span> Sobre
-            </NavLink>
-        </div>
-
-        <div class="nav-item px-3">
-            <NavLink class="nav-link" href="contato">
-                <span class="bi bi-plus-square-fill-nav-menu" aria-hidden="true"></span> Contato
-            </NavLink>
-        </div>
-    </nav>
-</div>
+</header>

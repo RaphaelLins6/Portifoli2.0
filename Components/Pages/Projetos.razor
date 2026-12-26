@@ -1,13 +1,74 @@
 @page "/projetos"
+@rendermode InteractiveServer
 
 <PageTitle>Projetos — Raphael Lins</PageTitle>
 
-<h1>Projetos</h1>
+<section class="hero hero-short">
+    <div class="wrap">
+        <p class="eyebrow">Projetos</p>
+        <h1>Coisas que eu <span class="accent serif">construí</span></h1>
+        <p class="lead">Infraestrutura que eu mesmo monto e administro, e software que eu mesmo desenvolvo. É essa prática que levo para o seu serviço.</p>
+    </div>
+</section>
 
-<h2>Servidor próprio (home lab)</h2>
-<p>Servidor montado e administrado por mim, rodando 24/7: arquivos com acesso por usuário, cofre de senhas, VPN para acesso de qualquer lugar, bloqueio de anúncios na rede, monitoramento com alertas no celular e backup automático semanal. É a mesma estrutura que instalo para empresas.</p>
+<section class="section section-graphite">
+    <div class="wrap">
+        <div class="filter-pills" role="group" aria-label="Filtrar projetos por categoria">
+            <button type="button" class="filter-pill @(filtro == "todos" ? "active" : "")" @onclick='() => filtro = "todos"'>Todos</button>
+            <button type="button" class="filter-pill @(filtro == "infraestrutura" ? "active" : "")" @onclick='() => filtro = "infraestrutura"'>Servidores</button>
+            <button type="button" class="filter-pill @(filtro == "desenvolvimento" ? "active" : "")" @onclick='() => filtro = "desenvolvimento"'>Programação</button>
+        </div>
 
-<h2>Arena Virtual</h2>
-<p>Aplicativo de gerenciamento de campeonatos amadores de basquete, desenvolvido como projeto de conclusão de curso: .NET MAUI com SQLite, funcionamento offline-first e API própria em ASP.NET Core.</p>
+        <div class="projects-asym">
+            @if (filtro is "todos" or "infraestrutura")
+            {
+                <article class="project-card">
+                    <p class="eyebrow">Infraestrutura</p>
+                    <h2>Servidor próprio (home lab)</h2>
+                    <p>Servidor montado e administrado por mim, rodando 24/7: arquivos com acesso por usuário, cofre de senhas, VPN para acesso de qualquer lugar, bloqueio de anúncios na rede, monitoramento com alertas no celular e backup automático semanal.</p>
+                    <p>É a mesma estrutura que instalo para empresas — testada em casa, todos os dias, antes de chegar na sua.</p>
+                    <ul class="tags">
+                        <li>Proxmox</li>
+                        <li>Docker</li>
+                        <li>Tailscale</li>
+                        <li>Backup automático</li>
+                        <li>Monitoramento</li>
+                    </ul>
+                </article>
+            }
+            @if (filtro is "todos" or "desenvolvimento")
+            {
+                <article class="project-card">
+                    <p class="eyebrow">Desenvolvimento</p>
+                    <h2>Arena Virtual</h2>
+                    <p>Aplicativo de gerenciamento de campeonatos amadores de basquete, desenvolvido como projeto de conclusão de curso.</p>
+                    <p>Funciona offline-first, para usar na quadra mesmo sem internet, e sincroniza com uma API própria.</p>
+                    <ul class="tags">
+                        <li>.NET MAUI</li>
+                        <li>SQLite</li>
+                        <li>ASP.NET Core</li>
+                        <li>Offline-first</li>
+                    </ul>
+                </article>
+            }
+        </div>
 
-<p><a href="https://github.com/RaphaelLins6">Ver meu GitHub</a></p>
+        <div class="btn-row">
+            <a class="btn btn-outline" href="https://github.com/RaphaelLins6" target="_blank" rel="noopener">Ver meu GitHub</a>
+        </div>
+    </div>
+</section>
+
+<section class="cta-band">
+    <div class="wrap">
+        <h2>Quer algo assim na <span class="accent serif">sua empresa?</span></h2>
+        <p>O servidor que roda na minha casa pode rodar na sua empresa, e o sistema que você imagina pode sair do papel. Me chama e a gente conversa.</p>
+        <div class="btn-row">
+            <a class="btn btn-primary" href="https://wa.me/5561999823707?text=Ol%C3%A1%2C%20Raphael!%20Vi%20seus%20projetos%20e%20quero%20um%20or%C3%A7amento." target="_blank" rel="noopener">Chamar no WhatsApp</a>
+        </div>
+    </div>
+</section>
+
+@code {
+    private string filtro = "todos";
+}
