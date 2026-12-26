@@ -32,7 +32,8 @@
         " .skill-block, .channel-card, .detail-visual";
     var REVEAL_SELECTOR =
         ".section-head, .service-row, .benefit, .project-card, .detail-block," +
-        " .skill-block, .channel-card, .grid-4 > div, .stack-strip, .cta-band .wrap";
+        " .skill-block, .channel-card, .grid-4 > div, .stack-strip, .cta-band .wrap," +
+        " .timeline-item";
 
     /* ---------- Barra de progresso de leitura ---------- */
     var progressBar = null;
