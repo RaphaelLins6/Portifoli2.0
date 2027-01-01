@@ -8,6 +8,31 @@ builder.Services.AddRazorComponents()
 
 var app = builder.Build();
 
+app.Use(async (context, next) =>
+{
+    // Impede o navegador de adivinhar o tipo dos arquivos. OnStarting garante
+    // o header também nas páginas de erro, que limpam a resposta original.
+    context.Response.OnStarting(() =>
+    {
+        context.Response.Headers.XContentTypeOptions = "nosniff";
+        return Task.CompletedTask;
+    });
+
+    // A conexão em tempo real do Blazor só aceita pedidos vindos do próprio site.
+    // O navegador sempre envia o Origin ao abrir um WebSocket.
+    var origin = context.Request.Headers.Origin.ToString();
+    if (context.Request.Path.StartsWithSegments("/_blazor")
+        && origin.Length > 0
+        && !(Uri.TryCreate(origin, UriKind.Absolute, out var uri)
+            && string.Equals(uri.Authority, context.Request.Host.Value, StringComparison.OrdinalIgnoreCase)))
+    {
+        context.Response.StatusCode = StatusCodes.Status403Forbidden;
+        return;
+    }
+
+    await next();
+});
+
 // Configure the HTTP request pipeline.
 if (!app.Environment.IsDevelopment())
 {
