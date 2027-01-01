@@ -480,3 +480,7 @@ $RECYCLE.BIN/
 
 # Vim temporary swap files
 *.swp
+
+# Notas locais, só na pasta do computador
+/CLAUDE.md
+/memory.md
