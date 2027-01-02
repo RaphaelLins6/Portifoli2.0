@@ -484,3 +484,8 @@ $RECYCLE.BIN/
 # Notas locais, só na pasta do computador
 /CLAUDE.md
 /memory.md
+
+# Documentos internos, só na pasta do computador
+/docs/OPERACAO.md
+/docs/SEGURANCA.md
+/docs/PENDENCIAS.md
