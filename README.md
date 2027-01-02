@@ -4,7 +4,15 @@
 
 Site pessoal de serviços de TI desenvolvido em **Blazor (.NET 10)**, com visual próprio em azul-marinho, grafite e laranja e efeitos interativos em 3D. Apresenta meus serviços, projetos e trajetória, com contato direto pelo WhatsApp.
 
-O site roda em um container **Docker** no meu servidor caseiro (Proxmox), 24/7, sem custo de hospedagem.
+**No ar em [raphaellins.com.br](https://raphaellins.com.br).**
+
+O site roda em um container **Docker** no meu servidor caseiro (Proxmox), sem mensalidade de hospedagem. Ele chega à internet pelo **Cloudflare Tunnel**, sem porta aberta no roteador, e se atualiza sozinho a cada mudança na `main`.
+
+---
+
+## 📚 Documentação
+
+- **[Arquitetura](docs/ARQUITETURA.md):** páginas, serviços, como o site roda e por que cada escolha foi feita.
 
 ---
 
@@ -15,7 +23,7 @@ O site roda em um container **Docker** no meu servidor caseiro (Proxmox), 24/7, 
 - **Projetos:** grade com filtros funcionais (Todos / Servidores / Programação) — home lab, Arena Virtual, este site e ferramenta de diagnóstico.
 - **Sobre:** trajetória profissional desde 2018, linha do tempo e formação.
 - **Contato:** formulário que monta a mensagem e abre o WhatsApp, com consentimento.
-- **Efeitos interativos:** cubo 3D girando no topo da Home, fundo de partículas, cartões com tilt 3D seguindo o mouse e animações ao rolar a página — tudo em CSS/JS puro, sem biblioteca, e desligando sozinho no celular.
+- **Efeitos interativos:** cubo 3D girando no topo da Home, fundo de partículas, cartões com tilt 3D seguindo o mouse e animações ao rolar a página — tudo em CSS/JS puro, sem biblioteca. Em telas de toque, o tilt fica desligado; em telas pequenas, o cubo some.
 
 ---
 
@@ -24,7 +32,8 @@ O site roda em um container **Docker** no meu servidor caseiro (Proxmox), 24/7, 
 - **Linguagem:** C# (.NET 10)
 - **Framework:** Blazor (ASP.NET Core)
 - **Front-end:** HTML, CSS e JavaScript puro (efeitos 3D sem biblioteca)
-- **Infraestrutura:** Docker, Proxmox VE, Ubuntu Server
+- **Infraestrutura:** Docker, Proxmox VE, Ubuntu Server, Cloudflare Tunnel
+- **Deploy:** automático, com um script que a VM roda a cada 2 minutos
 - **Versionamento:** Git e GitHub
 - **Desenvolvimento assistido por IA**, com revisão, testes e validação manual de todo o código
 
@@ -42,12 +51,16 @@ RaphaelLins.Site/
 │   ├── Pages/               # Início, Serviços, Projetos, Sobre e Contato
 │   └── App.razor            # Estrutura base da aplicação
 │
+├── docs/                    # Arquitetura do site
+│
 ├── wwwroot/
 │   ├── app.css              # Estilos e efeitos visuais
-│   └── interactions.js      # Tilt 3D, partículas e animações
+│   ├── interactions.js      # Tilt 3D, partículas e animações
+│   └── favicon.svg / .png   # Ícone da aba
 │
 ├── Dockerfile               # Receita do container
-├── Program.cs               # Ponto de entrada da aplicação
+├── Program.cs               # Ponto de entrada e proteções da aplicação
+├── appsettings.json         # Log e domínios aceitos
 └── RaphaelLins.Site.csproj  # Arquivo de projeto .NET
 ```
 
@@ -59,7 +72,7 @@ RaphaelLins.Site/
 - **Components/Layout:** o que se repete em todas as páginas — cabeçalho fixo com menu, botão de WhatsApp e rodapé.
 - **wwwroot:** arquivos servidos direto ao navegador. O `app.css` guarda o visual e o `interactions.js`, os efeitos.
 - **Dockerfile:** a receita que empacota o site em um container, para rodar igual em qualquer servidor.
-- **Program.cs:** o ponto de partida onde a aplicação nasce e configura o ambiente de execução.
+- **Program.cs:** o ponto de partida onde a aplicação nasce, com as proteções de segurança.
 
 ---
 
@@ -84,11 +97,11 @@ dotnet watch run
 
 4 - Abra no navegador o endereço que o terminal mostrar (ex.: `http://localhost:5126`).
 
-5 - Para rodar em container, como no meu servidor:
+5 - Para rodar em container:
 
 ```
 docker build -t raphael-lins-site .
 docker run -d --name site --restart unless-stopped -p 8080:8080 raphael-lins-site
 ```
 
-Depois é só abrir `http://localhost:8080`.
+Depois é só abrir `http://localhost:8080`. Use `localhost` mesmo: pelo IP da máquina o site responde 400, porque só aceita o domínio e `localhost`.
